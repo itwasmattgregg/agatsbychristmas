@@ -1,7 +1,76 @@
-*{
-    font-family: 'Neuton', serif;
-    font-weight: 400;
+* {
+  font-family: "Neuton", serif;
+  font-weight: 300;
 }
-body{
-	background-image: url('../a-matt-gatsby-christmas/1618073.jpg');
+svg {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: block;
+  margin: 0 auto;
+}
+h1 {
+  font-family: neuton-cursive, sans-serif;
+}
+#svg-container {
+  position: absolute;
+  top: 50%;
+  display: block;
+  width: 100%;
+}
+#envelope {
+  position: absolute;
+  top: -5px;
+  left: -20px;
+  z-index: -1;
+  width: 600px;
+}
+#letter {
+  width: 700px;
+}
+#form-div{
+	position:relative;
+	margin:0 auto;
+	width:700px;
+	height:417px;
+	background: url('/images/rsvp.png') no-repeat center;
+	background-size: cover;
+
+}
+#rsvp-form input {
+	font-family: 'EB Garamond', serif;
+	position:absolute;
+  width: 278px;
+  height: 42px;
+  padding: 0 10px;
+  margin: 0;
+  font-size: 1.7em;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+#rsvp-form input:focus {
+	outline:none;
+}
+#form-name{
+	top:219px;
+	left:281px;
+}
+#form-email{
+	left:281px;
+	top:263px;
+}
+#attending-y{
+	top:322px;
+	left:87px;
+}
+#attending-n{
+	top:322px;
+	left:317px;
+}
+#form-submit{
+	width:auto;
+	cursor:pointer;
+	bottom:9px;
+	left:33%;
 }
