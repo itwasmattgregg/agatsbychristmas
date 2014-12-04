@@ -12,6 +12,9 @@ svg {
 h1 {
   font-family: neuton-cursive, sans-serif;
 }
+text{
+	font-size:48;
+}
 #svg-container {
   position: absolute;
   top: 50%;
@@ -37,11 +40,20 @@ h1 {
 	background-size: cover;
 
 }
-#rsvp-form input {
+#rsvp-form input:not([type="radio"]) {
 	font-family: 'EB Garamond', serif;
 	position:absolute;
   width: 278px;
   height: 42px;
+  padding: 0 10px;
+  margin: 0;
+  font-size: 1.7em;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+#rsvp-form input[type="radio"]{
+	position:absolute;
   padding: 0 10px;
   margin: 0;
   font-size: 1.7em;
@@ -61,11 +73,11 @@ h1 {
 	top:263px;
 }
 #attending-y{
-	top:322px;
+	top:336px;
 	left:87px;
 }
 #attending-n{
-	top:322px;
+	top:336px;
 	left:317px;
 }
 #form-submit{
