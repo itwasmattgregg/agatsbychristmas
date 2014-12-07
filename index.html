@@ -90,7 +90,7 @@
 			</div>
 		</div>
 		<!-- snow scene -->
-		<!-- <div id="snow-scene" data-_scrollscene1="height:100%;" data-_scrollscene2="height:0%;">
+		<div id="snow-scene" data-_scrollscene1="height:100%;" data-_scrollscene2="height:0%;">
 			<div id="snow-container"></div>
 			<div class="socks-container snow-socks">
 				<div id="cloud1"></div>
@@ -101,7 +101,7 @@
 			<h2>Life is a</h2>
 			<h1>journey</h1>
 		</div>
-
+		<!--
 		<div id="rain-scene" data-_scrollscene2="height:100%;" data-_scrollscene3="height:0%;">
 			<div class="socks-container">
 				<div class="rain-socks"></div> 
@@ -270,7 +270,7 @@
 			$(document).ready(function($) {
 
 				function pathPrepare ($el) {
-					var strokeWidth = ($el[0].getAttribute("stroke-width") == null)?1:$el[0].getAttribute("stroke-width");
+					var strokeWidth = ($el.node().strokeWidth == null)?1:$el.node().strokeWidth;
 					var lineLength = $el[0].getTotalLength();
 					var offset = (/Firefox/i.test(navigator.userAgent))?lineLength/strokeWidth:lineLength;
                     $el.css("stroke-dasharray", offset);
