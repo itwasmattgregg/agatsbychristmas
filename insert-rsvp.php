@@ -6,7 +6,7 @@ $dbname = "guest_list";
 
 $name = $_POST['name'];
 $email = $_POST['email'];
-$statue = $_POST['attending'];
+$status = $_POST['attending'];
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);

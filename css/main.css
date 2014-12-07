@@ -9,9 +9,6 @@ svg {
   display: block;
   margin: 0 auto;
 }
-h1 {
-  font-family: neuton-cursive, sans-serif;
-}
 text{
 	font-size:48;
 }
@@ -96,3 +93,4 @@ text{
 	bottom:9px;
 	left:33%;
 }
+@media 
