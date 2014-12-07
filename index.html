@@ -26,7 +26,7 @@
 	</head>
 	<body>
 
-		<div id="menu">
+		<!-- <div id="menu">
 			<a href="javascript: void(0)" rel="0" class="s-1_off active" ></a>
 			<a href="javascript: void(0)" rel="1" class="s-2_off" ></a>
 			<a href="javascript: void(0)" rel="2" class="s-3_off"></a>
@@ -36,7 +36,7 @@
 			<a href="javascript: void(0)" rel="6" class="s-7_off"></a>
 			<a href="javascript: void(0)" rel="7" class="s-8_off"></a>
 			<a href="javascript: void(0)" rel="8" class="s-9_off"></a>
-		</div>
+		</div> -->
 
 		<div id="scene-body">
 		<!-- Welcome scene -->
@@ -92,14 +92,8 @@
 		<!-- snow scene -->
 		<div id="snow-scene" data-_scrollscene1="height:100%;" data-_scrollscene2="height:0%;">
 			<div id="snow-container"></div>
-			<div class="socks-container snow-socks">
-				<div id="cloud1"></div>
-				<div id="cloud2"></div>
-				<div id="cloud3"></div>
-				<div id="cloud4"></div>
-			</div>
-			<h2>Life is a</h2>
-			<h1>journey</h1>
+			<h2></h2>
+			<h1></h1>
 		</div>
 		<!--
 		<div id="rain-scene" data-_scrollscene2="height:100%;" data-_scrollscene3="height:0%;">
@@ -167,16 +161,26 @@
 		<!-- Celebrate Scene -->
 		<div id="sharing-scene">
 			<div class="sharing-container">
-				<button class="btn">Already RSVPd?</button>
+				<button class="btn" id="registered">Already RSVPd?</button>
 				<div style="width:100%; position:relative">
 					<img src="images/envelope.png" id="envelope" />
+					<div id="changable-form">
+						<div id="thanks">
+
+						</div>
+						<div id="sign-in">
+
+						</div>
+					</div>
 					<div id="form-div">
 						<form id="rsvp-form">
 							<input type="text" name="name" id="form-name"/>
 							<input type="text" name="email" id="form-email"/>
-							<input type="radio" name="attending" value="yes" id="attending-y"/>
-							<input type="radio" name="attending" value="no" id="attending-n"/>
-							<input type="submit" value="Submit" id="form-submit"/>
+							<input type="radio" name="attending" value="1" id="attending-y"/>
+							<input type="radio" name="attending" value="0" id="attending-n"/>
+							<div id="submit-div">
+								<input type="submit" value="Submit" id="rsvp-submit"/>
+							</div>
 						</form>
 				  </div>
 				</div>
@@ -190,7 +194,7 @@
 	</div>
 
 		<script>
-		    var nbScenes = 9;
+		    var nbScenes = 3;
 		    var viewportHeight = $(window).height();
 		    var viewportWidth = $(window).width();
 		    var svgHeight = $('#logo-svg').height();
@@ -270,11 +274,11 @@
 			$(document).ready(function($) {
 
 				function pathPrepare ($el) {
-					var strokeWidth = ($el.node().strokeWidth == null)?1:$el.node().strokeWidth;
+					// var strokeWidth = ($el.node().strokeWidth == null)?1:$el.node().strokeWidth;
 					var lineLength = $el[0].getTotalLength();
-					var offset = (/Firefox/i.test(navigator.userAgent))?lineLength/strokeWidth:lineLength;
-                    $el.css("stroke-dasharray", offset);
-                    $el.css("stroke-dashoffset", offset);
+					var offset = lineLength +15;
+          $el.css("stroke-dasharray", offset);
+          $el.css("stroke-dashoffset", offset);
 				}
 
 				var $path1 = $("#path1");
@@ -284,39 +288,47 @@
 
 				// prepare SVG
 				pathPrepare($path1);
-                pathPrepare($path2);
-                pathPrepare($path3);
-                pathPrepare($path4);
+        pathPrepare($path2);
+        pathPrepare($path3);
+        pathPrepare($path4);
 
 
 				// build tween
 				var tween = new TimelineMax();
 				tween.to([$path1,$path3], 5, {strokeDashoffset: 0, ease:Power1.easeInOut});
-                tween.to([$path2,$path4], 4.2, {strokeDashoffset: 0, ease:Power1.easeInOut},"-=4.2");
-                
-                tween.play();
+        tween.to([$path2,$path4], 4.2, {strokeDashoffset: 0, ease:Power1.easeInOut},"-=4.2");
+        
+        tween.play();
+			});
+
+			$("#registered").on('click', function(){
 
 			});
 
-			$("#contact-form").on('valid', function(){
+			$("#rsvp-submit").on('click', function(e){
 				//prevent default form submitting.
-				$("#contact-submit").prop('disabled',true);
-				$("#contact-submit").val("");
-				$("#submit-div").append("<i class='fa fa-cog fa-spin fa-2x' style='position:relative; color:white; top:-63px;' ></i>");
+				e.preventDefault();
+				$("#rsvp-submit").prop('disabled',true);
+				$("#rsvp-submit").val("Processing...");
 				//Begin Ajax call
 				$.ajax({
 					type: "POST",
-					url:"contact.php",
-					data: $("#contact-form").serialize(),
+					url:"insert-rsvp.php",
+					data: $("#rsvp-form").serialize(),
 					success: function(data){
-					$('#form-space').html("<div id='thanks'></div>");
-					$('#thanks').html("<h2>Thank you!</h2>")
-					.append("Your form has been submitted. One of our team members will contact you within the next 24 hours.")
-					.hide()
-					.fadeIn(1500);
+						 if(data === "Assigned"){
+							alert("This email has already been registered. Please use a different email or sign in to change your information.");
+							$("#rsvp-submit").prop('disabled',false);
+							$("#rsvp-submit").val("Submit");
+						}
+						else{
+							$('#form-div').fadeOut(600);
+							setTimeout(function(){
+								$('#changable-form').fadeIn(1000);
+							},610);
+						}
 					}
 				});
-				// return false;
 			}); 
 		</script>
 
