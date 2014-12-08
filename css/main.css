@@ -12,6 +12,9 @@ svg {
 text{
 	font-size:48;
 }
+h1{
+	font-family: "Playfair Display", serif;
+}
 #svg-container {
   position: absolute;
   top: 50%;
@@ -21,36 +24,37 @@ text{
 #envelope {
   position: absolute;
   top: -5px;
-  left: -20px;
+  left: -40px;
   z-index: -1;
-  width: 600px;
-}
-#letter {
-  width: 700px;
+  width: 750px;
 }
 #changable-form{
 	position:relative;
 	margin:0 auto;
-	width:680px;
-	height:387px;
-	background: #FEFFD4;
-	top:30px;
-	box-shadow: -2px -2px 7px #888;
+	left:25px;
+	width:650px;
+	height:457px;
+	top:0px;
+	box-shadow: 0px 0px 7px #888;
 	display:none;
+	background-color:#fff;
+}
+#form-div img{
+	position:absolute;
+	width:650px;
+	left:0px;
+	box-shadow: 0px 0px 7px #777;
 }
 #form-div{
 	position:relative;
 	margin:0 auto;
-	width:700px;
-	height:417px;
-	background: url('/images/rsvp.png') no-repeat center;
-	background-size: cover;
-
+	width:600px;
 }
 #rsvp-form input:not([type="radio"]) {
 	font-family: 'EB Garamond', serif;
 	position:absolute;
-  width: 278px;
+	text-align:center;
+  width: 370px;
   height: 42px;
   padding: 0 10px;
   margin: 0;
@@ -72,25 +76,25 @@ text{
 	outline:none;
 }
 #form-name{
-	top:219px;
-	left:281px;
+	top:221px;
+	left:136px;
 }
 #form-email{
-	left:281px;
-	top:263px;
+	top:290px;
+	left:136px;
 }
 #attending-y{
-	top:336px;
-	left:87px;
+	top:381px;
+	left:163px;
 }
 #attending-n{
-	top:336px;
-	left:317px;
+	top:381px;
+	left:327px;
 }
 #rsvp-submit{
 	width:auto;
 	cursor:pointer;
-	bottom:9px;
-	left:33%;
+	top:410px;
+	left:136px;
 }
 @media 

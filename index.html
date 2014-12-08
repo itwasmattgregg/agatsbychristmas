@@ -15,8 +15,8 @@
         <script src="js/TimelineMax.js"></script>
         <script src="js/TweenMax.js"></script>
 		<link href='http://fonts.googleapis.com/css?family=Neuton:300' rel='stylesheet' type='text/css'>
-		<script src="//use.edgefonts.net/neuton-cursive.js"></script>
 		<link href='http://fonts.googleapis.com/css?family=EB+Garamond' rel='stylesheet' type='text/css'>
+		<link href='http://fonts.googleapis.com/css?family=Playfair+Display:400,700,900,400italic,700italic,900italic' rel='stylesheet' type='text/css'>
 		<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
 		<link rel="stylesheet" type="text/css" href="css/style.css" />
 		<link rel="stylesheet" type="text/css" href="css/vertical-mediaqueries.css" />
@@ -77,7 +77,7 @@
 			    c-10.678,5.658-20.745,5.648-25.49,5.587c-22.03-0.282-50.12-13.798-58.836-36.052c-1.547-3.949-4.352-11.424-1.571-19.641
 			    c1.99-5.881,6.437-10.948,11.261-13.356c13.932-6.955,39.072,4.24,47.924,23.831c8.509,18.832,2.276,46.118-18.855,56.042
 			    c-20.938,9.833-48.586-1.099-57.614-25.664"/>
-			  <text transform="matrix(1 0 0 1 347.5628 250.4427) translate(15,0)" fill="white"><tspan x="0" y="0" style="font-family:neuton-cursive,sans-serif; font-size:39px;">A Masquerade</tspan><tspan x="35.426" y="40" style="font-family:neuton-cursive,sans-serif; font-size:39px;">Christmas</tspan></text>
+			  <text transform="matrix(1 0 0 1 347.5628 250.4427) translate(15,0)" fill="white"><tspan x="0" y="0" style="font:italic 600 39px playfair display, serif;">A Masquerade</tspan><tspan x="35.426" y="40" style="font:italic 600 39px playfair display, serif;">Christmas</tspan></text>
 			</g>
 			</svg>
 			</div>
@@ -153,8 +153,8 @@
 		<div id="sharing-scene">
 			<div class="sharing-container">
 				<button class="btn" id="registered">Already RSVPd?</button>
-				<div style="width:100%; position:relative">
-					<img src="images/envelope.png" id="envelope" />
+				<div style="width:100%; position:relative; margin-top:35px;">
+					<img src="images/envelope.svg" id="envelope" />
 					<div id="changable-form">
 						<div id="thanks">
 
@@ -164,14 +164,13 @@
 						</div>
 					</div>
 					<div id="form-div">
+						<img src="images/rsvp.svg"/>
 						<form id="rsvp-form">
 							<input type="text" name="name" id="form-name"/>
 							<input type="text" name="email" id="form-email"/>
 							<input type="radio" name="attending" value="1" id="attending-y"/>
 							<input type="radio" name="attending" value="0" id="attending-n"/>
-							<div id="submit-div">
 								<input type="submit" value="Submit" id="rsvp-submit"/>
-							</div>
 						</form>
 				  </div>
 				</div>
@@ -315,7 +314,7 @@
 						else{
 							$('#form-div').fadeOut(600);
 							setTimeout(function(){
-								$('#changable-form').fadeIn(1000);
+								$('#changable-form').fadeIn(700);
 							},610);
 						}
 					}
