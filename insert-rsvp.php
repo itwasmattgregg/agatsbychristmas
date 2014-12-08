@@ -3,7 +3,7 @@ $servername = "localhost";
 $username = "rsvp";
 $password = "tatter";
 $dbname = "guest_list";
-
+	
 $name = $_POST['name'];
 $email = $_POST['email'];
 $status = $_POST['attending'];
@@ -25,9 +25,11 @@ if(mysqli_num_rows($query) > 0){
 			$date = date('Y/m/d h:i:s', time());
 			$sql = "INSERT INTO guest_list (name, email, status,created)
 			VALUES ('$name', '$email', '$status', '$date')";
+		  $var = array("name"=>$name, "email"=>$email, "status"=>$status);
 
 			if ($conn->query($sql) === TRUE) {
-			    echo "New record created successfully";
+			    echo "success";
+			    echo '{"users":'.json_encode($var).'}';
 			} else {
 			    echo ("Error: " . $sql . "<br>" . $conn->error);
 			}

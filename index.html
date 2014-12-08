@@ -11,6 +11,7 @@
 		<script type="text/javascript" src="js/skrollr.min.js"></script>
 		<script type="text/javascript" src="js/prefixfree.js"></script>
         <script src="js/bootstrap.js"></script>  
+        <script type="text/javascript" src="js/bootstrapValidator.min.js"></script>
         <script src="js/jquery.gsap.js"></script>   
         <script src="js/TimelineMax.js"></script>
         <script src="js/TweenMax.js"></script>
@@ -18,6 +19,7 @@
 		<link href='http://fonts.googleapis.com/css?family=EB+Garamond' rel='stylesheet' type='text/css'>
 		<link href='http://fonts.googleapis.com/css?family=Playfair+Display:400,700,900,400italic,700italic,900italic' rel='stylesheet' type='text/css'>
 		<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
+		<link rel="stylesheet" href="css/bootstrapValidator.min.css"/>
 		<link rel="stylesheet" type="text/css" href="css/style.css" />
 		<link rel="stylesheet" type="text/css" href="css/vertical-mediaqueries.css" />
 		<link rel="stylesheet" type="text/css" href="css/main.css" />
@@ -110,57 +112,39 @@
 			<h2></h2>
 			<h1></h1>
 		</div>
-
-		<!--
-
-		<div id="obstacles-scene" data-_scrollscene4="height:100%;" data-_scrollscene5="height:0%;">
-			<div class="socks-container obstacles-socks"></div>
-			<div class="obstacles"></div>
-			<h2>and bring</h2>
-			<h1>you down</h1>
-		</div>	
-
-		<div id="love-scene" data-_scrollscene5="height:100%;" data-_scrollscene6="height:0%;">
-			<div class="socks-container">
-				<div class="love-socks"></div>
-				<div id="love-bg"></div>
-				<div id="heart-1" class="anm-heartbeat"></div>
-				<div id="heart-2" class="anm-heartbeat"></div>
-			</div>
-			<h2>But love</h2>
-			<h1>will find you</h1>
-		</div>	
-
-		<div id="blessings-scene" data-_scrollscene6="height:100%;" data-_scrollscene7="height:0%;">
-			<div class="socks-container blessings-socks">
-			<div class="blessings-angel"></div>
-			<div class="blessings-angel inverted-angel"></div>
-			</div>
-			<h2>Grant you</h2>
-			<h1>BLESSINGS</h1>
-		</div>
-
-		<div id="celebrate-scene" data-_scrollscene7="height:100%;" data-_scrollscene8="height:0%;">
-			<div id="confetti-container"></div>
-			<div class="socks-container celebrate-socks">
-				<div class="celebrate-flags"></div>
-			</div>
-			<h2>And every year, you'll have something</h2>
-			<h1>TO CELEBRATE</h1>
-		</div> -->
-
-		<!-- Celebrate Scene -->
 		<div id="sharing-scene">
 			<div class="sharing-container">
 				<button class="btn" id="registered">Already RSVPd?</button>
 				<div style="width:100%; position:relative; margin-top:35px;">
 					<img src="images/envelope.svg" id="envelope" />
 					<div id="changable-form">
+						<img src="images/rsvp-logo.svg" width="300"/>
 						<div id="thanks">
-
+							<div class="row">
+								<div class="col-sm-10 col-sm-offset-1">
+									<h3>Thank you for submitting your rsvp. You can always come back and log in with your email to change your information.</h3>
+								</div>
+							</div>
 						</div>
-						<div id="sign-in">
-
+						<div id="signin">
+							<h2>Sign In</h2>
+							<form id="signin" role="form">
+								<div class="">
+								<label for="login-email">Email</label>
+								<input type="email" class="form-control" name="email" placeholder="Enter the email you used to rsvp"/>
+								</div>
+								<button type="submit" class="btn btn-default">Login</button>
+							</form>
+						</div>
+						<div id="update">
+							<form class="form-inline" role="form">
+								<input type="text" name="name" id="update-name"/>
+								<input type="email" name="email" id="update-email"/>
+								<input type="radio" name="attending"/>
+								<input type="radio" name="attending"/>
+								<input type="text" name="item" id="update-item"/>
+								<button type="submit" class="btn btn-default btn-block">Submit Changes</button>
+							</form>
 						</div>
 					</div>
 					<div id="form-div">
@@ -292,6 +276,32 @@
 			});
 
 			$("#registered").on('click', function(){
+				$('#form-div').fadeOut(600);
+							setTimeout(function(){
+								$('#changable-form, #signin').fadeIn(700);
+							},610);
+			});
+
+			$("#signin button[type='submit']").on('click', function(){
+				$.ajax({
+					type: "POST",
+					url:"sign-in.php",
+					data: $("#signin-form").serialize(),
+					success: function(data){
+						 	if(data === "Not Assigned"){
+								alert("The email you have entered has not been registered yet, please submit an rsvp for this email");
+							}
+							else{
+								alert(data);
+								$('#signin').hide();
+								$('#update').show();
+							}
+					}
+				});
+			});
+
+			$("#update-record").on('click', function(){
+
 
 			});
 
@@ -312,15 +322,28 @@
 							$("#rsvp-submit").val("Submit");
 						}
 						else{
-							$('#form-div').fadeOut(600);
-							setTimeout(function(){
-								$('#changable-form').fadeIn(700);
-							},610);
+							if (data.substring(0, 7) == "success"){
+								alert(data.users.name);
+								$('#form-div').fadeOut(600);
+								setTimeout(function(){
+									$('#changable-form, #thanks').fadeIn(700);
+								},610);
+							}
 						}
 					}
 				});
 			}); 
 		</script>
+		<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-57449109-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
 
 	</body>
 </html>

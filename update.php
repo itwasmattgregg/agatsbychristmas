@@ -15,11 +15,10 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 } 
-$sql = "INSERT INTO guest_list (name, email, status,created)
-			VALUES ('$name', '$email', '$status', '$date')";
+$sql = "";
 
 			if ($conn->query($sql) === TRUE) {
-			    echo "New record created successfully";
+			    echo "Record updated successfully";
 			} else {
 			    echo ("Error: " . $sql . "<br>" . $conn->error);
 			}
