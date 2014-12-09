@@ -17,23 +17,24 @@ if ($conn->connect_error) {
 
 $query = mysqli_query($conn, "SELECT * FROM guest_list WHERE email='".$email."'");
 
+
 if(mysqli_num_rows($query) > 0){
 
-    echo "Assigned";
+    $response = array('message'=>"Assigned");
 }else{
     // do something
 			$date = date('Y/m/d h:i:s', time());
 			$sql = "INSERT INTO guest_list (name, email, status,created)
 			VALUES ('$name', '$email', '$status', '$date')";
-		  $var = array("name"=>$name, "email"=>$email, "status"=>$status);
+
 
 			if ($conn->query($sql) === TRUE) {
-			    echo "success";
-			    echo '{"users":'.json_encode($var).'}';
+					$id = $conn->insert_id;
+			    $response = array('message'=>"success", 'id'=>$id, 'name'=> $name, 'email'=>$email, 'status'=>$status);
 			} else {
-			    echo ("Error: " . $sql . "<br>" . $conn->error);
+			    $response = array('message'=>("Error: " . $sql . "<br>" . $conn->error));
 			}
 		 }
-		
+echo json_encode($response);		
 $conn->close();
 ?>

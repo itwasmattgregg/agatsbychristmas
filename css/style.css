@@ -84,12 +84,13 @@ div#menu a {
   background-size: 80% auto;
 }
 .welcome-scroll-text {
+  font-family: "Lato", sans-serif;
   position: absolute;
   bottom: 20px;
   left: 50%;
   width: 108px;
   margin-left: -54px;
-  font-size: 24px;
+  font-size: 20px;
   color: #fff;
   text-align: center;
   letter-spacing: 5px;
