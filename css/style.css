@@ -2,17 +2,6 @@ body {
   padding: 0;
   margin: 0;
 }
-@font-face {
-  font-family: "journalregular";
-  font-style: normal;
-  font-weight: normal;
-
-  src: url("fonts/journal-webfont.eot");
-  src: url("fonts/journal-webfont.eot?#iefix") format("embedded-opentype"),
-  url("fonts/journal-webfont.woff") format("woff"),
-  url("fonts/journal-webfont.ttf") format("truetype"),
-  url("fonts/journal-webfont.svg#journalregular") format("svg");
-}
 .socks-container {
   position: relative;
   width: 522px;
