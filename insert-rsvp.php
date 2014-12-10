@@ -25,15 +25,24 @@ if(mysqli_num_rows($query) > 0){
     // do something
 			$date = date('Y/m/d h:i:s', time());
 			$sql = "INSERT INTO guest_list (name, email, status,created)
-			VALUES ('$name', '$email', '$status', '$date')";
+			VALUES (?, ?, ?, ?)";
 
-
-			if ($conn->query($sql) === TRUE) {
-					$id = $conn->insert_id;
-			    $response = array('message'=>"success", 'id'=>$id, 'name'=> $name, 'email'=>$email, 'status'=>$status);
-			} else {
-			    $response = array('message'=>("Error: " . $sql . "<br>" . $conn->error));
+			if (!($stmt = $conn->prepare($sql))){
+				
 			}
+			if (!$stmt->bind_param("sssb", $name, $email, $status, $date)) {
+    
+			}
+
+if (!$stmt->execute()) {
+   $response = array('message'=>("Execute failed: (" . $stmt->errno . ") " . $stmt->error));
+
+}
+else{
+	$id = $conn->insert_id;
+	$response = array('message'=>"success", 'id'=>$id, 'name'=> $name, 'email'=>$email, 'status'=>$status);
+}
+
 		 }
 echo json_encode($response);		
 $conn->close();
