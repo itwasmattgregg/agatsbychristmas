@@ -1,8 +1,5 @@
 <?php
-$servername = "localhost";
-$username = "rsvp";
-$password = "tatter";
-$dbname = "guest_list";
+include connection.php;
 	
 $email = $_POST['email'];
 

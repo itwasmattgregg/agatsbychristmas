@@ -1,9 +1,6 @@
 <?php
-$servername = "localhost";
-$username = "rsvp";
-$password = "tatter";
-$dbname = "guest_list";
-	
+include connection.php;
+
 $name = $_POST['name'];
 $email = $_POST['email'];
 $status = $_POST['attending'];
