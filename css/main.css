@@ -15,7 +15,7 @@ text {
 h1 {
   font-family: "Playfair Display", serif;
 }
-.form-control {
+.form-group {
   margin: 0;
 }
 #phone-title {
@@ -134,10 +134,14 @@ h1 {
   }
   #changable-form {
     left: 0;
-    width: initial;
+    width: 100%;
     height: initial;
     background-color: initial;
     box-shadow: none;
+  }
+  #changable-form img{
+    margin:0 auto;
+    width:50%;
   }
   #form-div{
   	width:100%;
@@ -192,8 +196,10 @@ h1 {
     display: none;
   }
   #phone-title {
+    position:relative;
     display: block;
     margin-top:50%;
+    top:-60px;
   }
   #phone-title h1 {
     font-size: 40px;
