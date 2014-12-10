@@ -9,11 +9,17 @@ svg {
   display: block;
   margin: 0 auto;
 }
-text{
-	font-size:48;
+text {
+  font-size: 48;
 }
-h1{
-	font-family: "Playfair Display", serif;
+h1 {
+  font-family: "Playfair Display", serif;
+}
+.form-control {
+  margin: 0;
+}
+#phone-title {
+  display: none;
 }
 #svg-container {
   position: absolute;
@@ -28,58 +34,62 @@ h1{
   z-index: -1;
   width: 750px;
 }
-#changable-form{
-	position:relative;
-		margin:0 auto;
-	padding:10px;
-	left:25px;
-	width:650px;
-	height:457px;
-	top:0px;
-	box-shadow: 0px 0px 7px #888;
-	display:none;
-	background-color:#fff;
+#forms-div {
+  position: relative;
+  width: 100%;
+  margin-top: 35px;
 }
-#changable-form form{
-	text-align:left;
-	color:#333;
+#changable-form {
+  position: relative;
+  top: 0;
+  left: 25px;
+  display: none;
+  width: 650px;
+  height: 457px;
+  padding: 10px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  box-shadow: 0 0 7px #888888;
 }
-#thanks{
-	display:none;
+#changable-form form {
+  color: #333333;
+  text-align: left;
 }
-#signin{
-	display:none;
+#thanks {
+  display: none;
 }
-#update{
-	display:none;
+#signin {
+  display: none;
 }
-#form-div img{
-	position:absolute;
-	width:650px;
-	left:0px;
-	box-shadow: 0px 0px 7px #777;
+#update {
+  display: none;
 }
-#form-div{
-
-	position:relative;
-	margin:0 auto;
-	width:600px;
+#form-div img {
+  position: absolute;
+  left: 0;
+  width: 650px;
+  box-shadow: 0 0 7px #777777;
+}
+#form-div {
+  position: relative;
+  width: 600px;
+  margin: 0 auto;
 }
 #rsvp-form input:not([type="radio"]) {
-	font-family: 'Lato', sans-serif;
-	position:absolute;
-	text-align:center;
+  position: absolute;
   width: 370px;
   height: 42px;
   padding: 0 10px;
   margin: 0;
+  font-family: "Lato", sans-serif;
   font-size: 1.7em;
+  text-align: center;
   background: none;
   border: none;
   box-shadow: none;
 }
-#rsvp-form input[type="radio"]{
-	position:absolute;
+#rsvp-form input[type="radio"] {
+  position: absolute;
   padding: 0 10px;
   margin: 0;
   font-size: 1.7em;
@@ -88,30 +98,105 @@ h1{
   box-shadow: none;
 }
 #rsvp-form input:focus {
-	outline:none;
+  outline: none;
 }
-#form-name{
-	top:221px;
-	left:136px;
+#form-name {
+  top: 221px;
+  left: 136px;
 }
-#form-email{
-	top:290px;
-	left:136px;
+#form-email {
+  top: 290px;
+  left: 136px;
 }
-#attending-y{
-	top:381px;
-	left:163px;
+#attending-y {
+  top: 381px;
+  left: 163px;
 }
-#attending-n{
-	top:381px;
-	left:327px;
+#attending-n {
+  top: 381px;
+  left: 327px;
 }
-#rsvp-submit{
-	font-family: 'Lato', sans-serif;
-	font-size:18pt;
-	width:auto;
-	cursor:pointer;
-	top:410px;
-	left:136px;
+#rsvp-submit {
+  top: 410px;
+  left: 136px;
+  width: auto;
+  font-family: "Lato", sans-serif;
+  font-size: 18pt;
+  cursor: pointer;
 }
-@media 
+@media (max-width: 768px) {
+  .sharing-container {
+    width: 95%;
+    height: 98%;
+  }
+  #forms-div {
+    margin-top: 0;
+  }
+  #changable-form {
+    left: 0;
+    width: initial;
+    height: initial;
+    background-color: initial;
+    box-shadow: none;
+  }
+  #form-div{
+  	width:100%;
+  }
+  #form-div img {
+    display: none;
+  	position: static;
+  	margin:0 auto;
+  	width: 50%;
+  	box-shadow: none;
+  }
+  #envelope {
+    display: none;
+  }
+  #rsvp-form{
+  	text-align:left;
+  }
+  #rsvp-form input:not([type="radio"]) {
+    position: static;
+    width: 100%;
+    height: 34px;
+    padding: 6px 12px;
+    margin: 0;
+    font-family: "Lato", sans-serif;
+    font-size: 1.7em;
+    text-align: left;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+  }
+  #rsvp-form input[type="radio"] {
+    position: static;
+    padding: 6px 12px;
+    margin: 0;
+    font-size: 1.7em;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+  }
+  #rsvp-form input:focus {
+    border-color:#66afe9;
+  }
+  #rsvp-form input#rsvp-submit {
+  	text-align:center;
+    border:none;
+    background:none;
+    box-shadow:none;
+  }
+}
+@media (max-width: 480px) {
+  svg {
+    display: none;
+  }
+  #phone-title {
+    display: block;
+    margin-top:50%;
+  }
+  #phone-title h1 {
+    font-size: 40px;
+    line-height: 43px;
+  }
+}
