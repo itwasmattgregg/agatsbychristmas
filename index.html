@@ -439,7 +439,6 @@
 					url:"insert-rsvp.php",
 					data: $("#rsvp-form").serialize(),
 					success: function(data){
-						alert(data.message);
 						 if(data.message == 'Assigned'){
 							alert("This email has already been registered. Please use a different email or sign in to change your information.");
 							$("#rsvp-submit").prop('disabled',false);
