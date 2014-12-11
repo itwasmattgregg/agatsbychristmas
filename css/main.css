@@ -229,6 +229,9 @@ address {
     margin-top:5px;
     font-size:1.3em;
   }
+  .welcome-scroll-text {
+    font-size: 14px;
+  }
   #phone-title {
     position:relative;
     display: block;
