@@ -20,14 +20,14 @@ if(mysqli_num_rows($query) > 0){
     $response = array('message'=>"Assigned");
 }else{
     // do something
-			$date = date('Y/m/d h:i:s', time());
+			$date = date('Y/m/d H:i:s', time());
 			$sql = "INSERT INTO guest_list (name, email, status,created)
 			VALUES (?, ?, ?, ?)";
 
 			if (!($stmt = $conn->prepare($sql))){
 				
 			}
-			if (!$stmt->bind_param("sssb", $name, $email, $status, $date)) {
+			if (!$stmt->bind_param("ssss", $name, $email, $status, $date)) {
     
 			}
 
