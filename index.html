@@ -413,7 +413,9 @@
 				});
 			});
 
-			$("#update button[type='submit']").on('click', function(){
+			$("#update button[type='submit']").on('click', function(e){
+				//prevent default form submitting.
+				 e.preventDefault();
 				$("#update button[type='submit']").prop('disabled',true);
 				$.ajax({
 					type: "POST",
