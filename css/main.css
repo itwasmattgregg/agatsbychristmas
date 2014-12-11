@@ -15,6 +15,10 @@ text {
 h1 {
   font-family: "Playfair Display", serif;
 }
+address {
+  margin-top:10px;
+  font-size:1.5em;
+}
 .form-group {
   margin: 0;
 }
@@ -82,7 +86,7 @@ h1 {
   padding: 0 10px;
   margin: 0;
   font-family: "Lato", sans-serif;
-  font-size: 1.7em;
+  font-size: 1.5em;
   text-align: center;
   background: none;
   border: none;
@@ -121,7 +125,7 @@ h1 {
   left: 136px;
   width: auto;
   font-family: "Lato", sans-serif;
-  font-size: 18pt;
+  font-size: 14pt;
   cursor: pointer;
 }
 @media (max-width: 768px) {
@@ -195,11 +199,15 @@ h1 {
   svg {
     display: none;
   }
+  address{
+    margin-top:5px;
+    font-size:1.3em;
+  }
   #phone-title {
     position:relative;
     display: block;
     margin-top:50%;
-    top:-60px;
+    top:-150px;
   }
   #phone-title h1 {
     font-size: 40px;
