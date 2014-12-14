@@ -12,7 +12,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 } 
 
-$query = mysqli_query($conn, "SELECT * FROM guest_list WHERE email='".$email."'");
+$query = mysqli_query($conn, "SELECT * FROM guest_list WHERE email like '".$email."'");
 
 
 if(mysqli_num_rows($query) > 0){

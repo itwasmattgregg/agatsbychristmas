@@ -10,7 +10,7 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 } 
-$query = mysqli_query($conn, "SELECT * FROM guest_list WHERE email='".$email."'");
+$query = mysqli_query($conn, "SELECT * FROM guest_list WHERE email like '".$email."'");
 $row = mysqli_fetch_assoc($query);
 
 

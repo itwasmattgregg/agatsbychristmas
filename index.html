@@ -311,6 +311,9 @@
 		<script>
 		var id;
 			$(document).ready(function($) {
+				$('#registered').prop('disabled',false);
+				for(var i=0; i<document.forms.length; ++i)
+		    	document.forms[i].reset();
 
 				// var iOS = /(iPad|iPhone|iPod)/g.test( navigator.userAgent );
 				// if(iOS){
@@ -432,6 +435,7 @@
 				});
 
 			});
+
 
 			$("#rsvp-submit").on('click', function(e){
 				//prevent default form submitting.
